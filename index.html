@@ -1,0 +1,3739 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0cfc710b7b264463a4b6de93fe33106a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed;
+    top: 20px; left: 50%; transform: translateX(-50%);
+    background-color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    z-index: 1000;
+">
+    Active Gardens by Type and Membership Size
+</div>
+    
+<div style="
+    position: fixed;
+    bottom: 40px; left: 40px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    z-index: 1000;
+    line-height: 1.6;
+">
+    <b>Garden Type</b><br><br>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:14px; height:14px; border-radius:50%; background:#2d6a4f; margin-right:8px; border:1px solid #ccc;"></div>Community Garden</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:14px; height:14px; border-radius:50%; background:#e76f51; margin-right:8px; border:1px solid #ccc;"></div>Community Orchard</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:14px; height:14px; border-radius:50%; background:#457b9d; margin-right:8px; border:1px solid #ccc;"></div>School/Youth Garden</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:14px; height:14px; border-radius:50%; background:#b7e4c7; margin-right:8px; border:1px solid #ccc;"></div>Greening Project</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:14px; height:14px; border-radius:50%; background:#aaaaaa; margin-right:8px; border:1px solid #ccc;"></div>Unknown Type</div>
+
+    <br><b>Membership Size</b><br><br>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:8px; height:8px; border-radius:50%; background:#555; margin-right:8px; border:1px solid #ccc;"></div>Very Small (under 5)</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:12px; height:12px; border-radius:50%; background:#555; margin-right:8px; border:1px solid #ccc;"></div>Small (5 - 19)</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:16px; height:16px; border-radius:50%; background:#555; margin-right:8px; border:1px solid #ccc;"></div>Medium (20 - 49)</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:20px; height:20px; border-radius:50%; background:#555; margin-right:8px; border:1px solid #ccc;"></div>Large (50 - 99)</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:26px; height:26px; border-radius:50%; background:#555; margin-right:8px; border:1px solid #ccc;"></div>Very Large (100+)</div>
+    <div style="display:flex; align-items:center; margin-bottom:6px;">
+        <div style="width:12px; height:12px; border-radius:50%; background:#aaaaaa; margin-right:8px; border:1px solid #ccc; opacity:0.5;"></div>No size data</div>
+</div>
+    
+            <div class="folium-map" id="map_0cfc710b7b264463a4b6de93fe33106a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0cfc710b7b264463a4b6de93fe33106a = L.map(
+                "map_0cfc710b7b264463a4b6de93fe33106a",
+                {
+                    center: [38.627, -90.197],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_eb7a725e031da1f5cc37f27909fac8bb = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_eb7a725e031da1f5cc37f27909fac8bb.addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            var circle_marker_10c1531092ed8d949d5d53f17750a39c = L.circleMarker(
+                [38.65102916, -90.1960997],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_10c1531092ed8d949d5d53f17750a39c.bindTooltip(
+                `<div>
+                     13th Street Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2bd0d2606c51e14d416989b4f751be0c = L.circleMarker(
+                [38.57633678, -90.35936621],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2bd0d2606c51e14d416989b4f751be0c.bindTooltip(
+                `<div>
+                     Annunciation Garden | nan | Large (50 - 99)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8d7fd8671230e03e8a6acc8a61f4999e = L.circleMarker(
+                [38.62640177, -90.26632248],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_8d7fd8671230e03e8a6acc8a61f4999e.bindTooltip(
+                `<div>
+                     Backer (SLUH) Garden | School/Youth Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6bb57dcc8386982bd6812d4257b4a985 = L.circleMarker(
+                [38.71100583, -90.2324086],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_6bb57dcc8386982bd6812d4257b4a985.bindTooltip(
+                `<div>
+                     Baden Community Vegetable Garden | Community Orchard | Large (50 - 99)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_071cf8f7ecb88b2faae0de1d36d48f2e = L.circleMarker(
+                [38.70923812, -90.2303765],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_071cf8f7ecb88b2faae0de1d36d48f2e.bindTooltip(
+                `<div>
+                     Baden Farmers Market Garden | nan | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29e178e18695a087152f660258232b56 = L.circleMarker(
+                [38.55230388, -90.2999409],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_29e178e18695a087152f660258232b56.bindTooltip(
+                `<div>
+                     Bayless Community Garden | School/Youth Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_946dafb86fe51e853a9b587fe901fa32 = L.circleMarker(
+                [38.50579302, -89.98279816],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_946dafb86fe51e853a9b587fe901fa32.bindTooltip(
+                `<div>
+                     Belleville Heart Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37e8e1ea785096681598edeb1c4e7462 = L.circleMarker(
+                [38.65258779, -90.28973375],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_37e8e1ea785096681598edeb1c4e7462.bindTooltip(
+                `<div>
+                     Block Unit 1035 Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d663764f6dfa669661a0b6c5e8e2e17c = L.circleMarker(
+                [38.62073023, -90.24885655],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d663764f6dfa669661a0b6c5e8e2e17c.bindTooltip(
+                `<div>
+                     Botanical Heights Community Garden | Community Garden, Community Orchard | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_85e059e9b8722af6e23b699838d43c4f = L.circleMarker(
+                [38.6565414, -90.23166792],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_85e059e9b8722af6e23b699838d43c4f.bindTooltip(
+                `<div>
+                     Bridge of Hope Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_518b145dff9aef437e3ef111d9ae63ea = L.circleMarker(
+                [38.66821059, -90.34589879],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_518b145dff9aef437e3ef111d9ae63ea.bindTooltip(
+                `<div>
+                     Brittany Woods Middle School Garden | nan | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da5b910b1a18c34d35d868038dc26f17 = L.circleMarker(
+                [38.65817414, -90.26453677],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_da5b910b1a18c34d35d868038dc26f17.bindTooltip(
+                `<div>
+                     Bustani Ya Upenda (Good Journey) | School/Youth Garden, Community Orchard | Large (50 - 99)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11be0f34ecc5079acf91d4379352f0c3 = L.circleMarker(
+                [38.52421907, -90.27216067],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_11be0f34ecc5079acf91d4379352f0c3.bindTooltip(
+                `<div>
+                     Caroline's Garden | nan | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b680865271585225eef7ed7bf4f46fe5 = L.circleMarker(
+                [38.64153291, -90.22551842],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b680865271585225eef7ed7bf4f46fe5.bindTooltip(
+                `<div>
+                     Carver Elementary School Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ffebe0abf1b46556f9c6548f39935f7 = L.circleMarker(
+                [38.7342009, -90.26037487],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7ffebe0abf1b46556f9c6548f39935f7.bindTooltip(
+                `<div>
+                     Christ Community Memorial Garden | Community Garden | Very Small (under 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_321c5f4cf9c6c3dfa036b926ad3ecf0b = L.circleMarker(
+                [38.67884743, -90.22623239],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_321c5f4cf9c6c3dfa036b926ad3ecf0b.bindTooltip(
+                `<div>
+                     Clarence Clovers | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_207b1005404bf1e80656b64e2e552eeb = L.circleMarker(
+                [38.6577369, -90.30142122],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_207b1005404bf1e80656b64e2e552eeb.bindTooltip(
+                `<div>
+                     Clemens Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_08dfeca806d4e50559f04b42c6c75013 = L.circleMarker(
+                [38.475294, -90.30430616],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_08dfeca806d4e50559f04b42c6c75013.bindTooltip(
+                `<div>
+                     Cliff Cave Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c532feaf705d95b3f81cc07cffc623a = L.circleMarker(
+                [38.61425853, -90.23144398],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2c532feaf705d95b3f81cc07cffc623a.bindTooltip(
+                `<div>
+                     Compton Heights Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5d4e57a5e6a15f1e35cc03d600d145f = L.circleMarker(
+                [38.60154314, -90.25986878],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d5d4e57a5e6a15f1e35cc03d600d145f.bindTooltip(
+                `<div>
+                     Connect Tower Grove South (TGS) Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e9291e6ec4d3f3cb098ee7ce1d81e570 = L.circleMarker(
+                [38.56375929, -90.38423603],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e9291e6ec4d3f3cb098ee7ce1d81e570.bindTooltip(
+                `<div>
+                     Crestwood Elementary School Community & Sensory Gardens | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_111640687819906eac8abedc15551a1b = L.circleMarker(
+                [38.65870758, -90.23843866],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_111640687819906eac8abedc15551a1b.bindTooltip(
+                `<div>
+                     Danny Coverson Memorial Garden/Hope in the Ville Orchard | Community Orchard | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e20924859328ccc3adc443f556edbb5c = L.circleMarker(
+                [38.60564124, -90.22764027],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e20924859328ccc3adc443f556edbb5c.bindTooltip(
+                `<div>
+                     DeSales Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0684b8cc94f614ca2140dbc47c677a01 = L.circleMarker(
+                [38.65810668, -90.2579381],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_0684b8cc94f614ca2140dbc47c677a01.bindTooltip(
+                `<div>
+                     Divine Fellowship Garden | Community Garden | Very Small (under 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ff9a43e91197532644472d3ddf9f3baf = L.circleMarker(
+                [38.62215151, -90.29397663],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ff9a43e91197532644472d3ddf9f3baf.bindTooltip(
+                `<div>
+                     Dogtown Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96bed6dd5d727a0c76e8ab5ff1b1839e = L.circleMarker(
+                [38.61610576, -90.22532243],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_96bed6dd5d727a0c76e8ab5ff1b1839e.bindTooltip(
+                `<div>
+                     Dragon Garden @ Hodgens | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65ac9274e4da82ec69532b618c2f71ee = L.circleMarker(
+                [38.74060489, -90.31566752],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_65ac9274e4da82ec69532b618c2f71ee.bindTooltip(
+                `<div>
+                     EarthDance | Community Garden | Very Small (under 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_695e75b93474d7d9b561d11faeb19229 = L.circleMarker(
+                [38.77046686, -90.28227063],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_695e75b93474d7d9b561d11faeb19229.bindTooltip(
+                `<div>
+                     Emerson YMCA O.G.'s Community Garden | School/Youth Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_122e596d72bada4d8304477b5eae822c = L.circleMarker(
+                [38.59921191, -90.32849205],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_122e596d72bada4d8304477b5eae822c.bindTooltip(
+                `<div>
+                     Empowered Spaces | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e540a04c18f97c1975ba03f1dd6aa016 = L.circleMarker(
+                [38.59699086, -90.21932131],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e540a04c18f97c1975ba03f1dd6aa016.bindTooltip(
+                `<div>
+                     English Cave | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2028f6455b7caed5a28f01c7301095e4 = L.circleMarker(
+                [38.55725667, -90.32230006],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2028f6455b7caed5a28f01c7301095e4.bindTooltip(
+                `<div>
+                     Evertrue Village at Mackenzie Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8af8ca416c8ab1711ad3663040415972 = L.circleMarker(
+                [38.7962545, -90.33250118],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_8af8ca416c8ab1711ad3663040415972.bindTooltip(
+                `<div>
+                     Florissant Community Garden and Pollinator Park | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd66269b4c76d5cb267d5bdba8a70d92 = L.circleMarker(
+                [38.52392695, -90.2864673],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_bd66269b4c76d5cb267d5bdba8a70d92.bindTooltip(
+                `<div>
+                     Forder Elementary Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03fe205721a9bb0c6f46974ea40f0335 = L.circleMarker(
+                [38.6116187, -90.22637769],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_03fe205721a9bb0c6f46974ea40f0335.bindTooltip(
+                `<div>
+                     Fox Park Farm | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_100550697170e9056f4889830dfeb0d4 = L.circleMarker(
+                [38.61707476, -90.30747429],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_100550697170e9056f4889830dfeb0d4.bindTooltip(
+                `<div>
+                     Franz Park Community Garden | Community Garden | Very Small (under 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fddeadff985cbe967e75e20164a52eda = L.circleMarker(
+                [38.6421253, -90.21765223],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_fddeadff985cbe967e75e20164a52eda.bindTooltip(
+                `<div>
+                     Fresh Starts Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a16b5e46452539c4a80bbe9c0aba0cc6 = L.circleMarker(
+                [38.73750403, -90.30380312],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a16b5e46452539c4a80bbe9c0aba0cc6.bindTooltip(
+                `<div>
+                     Friends of the Market Community Garden | nan | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6a8be89ae96f57fd3a9280fc1bcb464 = L.circleMarker(
+                [38.58786948, -90.29533747],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d6a8be89ae96f57fd3a9280fc1bcb464.bindTooltip(
+                `<div>
+                     Garden of Eatin' | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_61c437f3564a3a31aa7bea04bbb6cf92 = L.circleMarker(
+                [38.68447445, -90.40810321],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_61c437f3564a3a31aa7bea04bbb6cf92.bindTooltip(
+                `<div>
+                     Garden of Eden at the JCC | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa24a72009db560a17c8f75978efe009 = L.circleMarker(
+                [38.62079994, -90.26890794],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_aa24a72009db560a17c8f75978efe009.bindTooltip(
+                `<div>
+                     Gateway STEM High School Garden | School/Youth Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9fd2acd92911d30aa3b22ca3923d5d97 = L.circleMarker(
+                [38.58750149, -90.43444021],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_9fd2acd92911d30aa3b22ca3923d5d97.bindTooltip(
+                `<div>
+                     God's Garden at KUCC | Community Garden | Very Small (under 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_517a09bc16bfabc26783d2dbb953f6ce = L.circleMarker(
+                [38.78100462, -89.91983445],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_517a09bc16bfabc26783d2dbb953f6ce.bindTooltip(
+                `<div>
+                     Good Dirt Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb6934b2ea59dcf470ff3ba3eaa4a2a2 = L.circleMarker(
+                [38.53573427, -90.27137956],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_bb6934b2ea59dcf470ff3ba3eaa4a2a2.bindTooltip(
+                `<div>
+                     Hancock Place Elementary School Garden | School/Youth Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ea1d04a4aea4f39033031ff25109a0c = L.circleMarker(
+                [38.64743611, -90.18692312],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_0ea1d04a4aea4f39033031ff25109a0c.bindTooltip(
+                `<div>
+                     Healthy Flavors Community Garden | Community Garden | Very Small (under 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c44024856aa270ae8da91aec294b425 = L.circleMarker(
+                [38.6542532, -90.19865731],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2c44024856aa270ae8da91aec294b425.bindTooltip(
+                `<div>
+                     Hebert Street Community Garden | Community Orchard | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf5b003ba373d1d21a2f33d04ca4aff9 = L.circleMarker(
+                [38.60855581, -90.24900409],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_bf5b003ba373d1d21a2f33d04ca4aff9.bindTooltip(
+                `<div>
+                     Hidden Alley Ranch | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b860d8e6230dce3a212e14d4e5493262 = L.circleMarker(
+                [38.60189461, -90.35362731],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b860d8e6230dce3a212e14d4e5493262.bindTooltip(
+                `<div>
+                     House of Living Stone Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca9be1f42b3a1edca0c24e883aacb482 = L.circleMarker(
+                [38.62065996, -90.24809665],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ca9be1f42b3a1edca0c24e883aacb482.bindTooltip(
+                `<div>
+                     International Farm | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5559620309298fb68ad2d212d0cf037f = L.circleMarker(
+                [38.61593537, -90.32971048],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5559620309298fb68ad2d212d0cf037f.bindTooltip(
+                `<div>
+                     Kellogg Park Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a3761dab3afa2ff390854e88c75a499 = L.circleMarker(
+                [38.61657209, -90.21010082],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_0a3761dab3afa2ff390854e88c75a499.bindTooltip(
+                `<div>
+                     Lafayette Square Community Garden | Community Garden | Large (50 - 99)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c72b806d46419bac7294021ac4c1309a = L.circleMarker(
+                [38.65478712, -90.25309988],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c72b806d46419bac7294021ac4c1309a.bindTooltip(
+                `<div>
+                     Lewis Place Historical Preservation | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b93ecb68ac9f97e21e3c7fa940e72fdb = L.circleMarker(
+                [38.60683264, -90.30033032],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b93ecb68ac9f97e21e3c7fa940e72fdb.bindTooltip(
+                `<div>
+                     Lindenwood Park Neighborhood Association Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4109b6bf6915bd42cdbd33858976b091 = L.circleMarker(
+                [38.59672671, -90.29361172],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_4109b6bf6915bd42cdbd33858976b091.bindTooltip(
+                `<div>
+                     Mallinckrodt Academy Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a4adcee80d3c9b5baf721230289e6b3 = L.circleMarker(
+                [38.60187263, -90.25393967],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_6a4adcee80d3c9b5baf721230289e6b3.bindTooltip(
+                `<div>
+                     Mann Global Garden | School/Youth Garden | Large (50 - 99)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_44c2245cd8514a06504722a69a7190fc = L.circleMarker(
+                [38.61167363, -90.32624253],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_44c2245cd8514a06504722a69a7190fc.bindTooltip(
+                `<div>
+                     Maplewood Richmond Heights ECC Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b850115191a029239c392ace25f963c4 = L.circleMarker(
+                [38.6230685, -90.31502329],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b850115191a029239c392ace25f963c4.bindTooltip(
+                `<div>
+                     Maplewood Richmond Heights Elementary Garden (The Living Exhibit) | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd7bee6d88f2bd55e501f59b83992257 = L.circleMarker(
+                [38.61271782, -90.32454435],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_bd7bee6d88f2bd55e501f59b83992257.bindTooltip(
+                `<div>
+                     Maplewood Richmond Heights Middle School | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5f61ca3d946fa1b976641a36e901dce = L.circleMarker(
+                [38.61133264, -90.21468896],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b7e4c7", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a5f61ca3d946fa1b976641a36e901dce.bindTooltip(
+                `<div>
+                     McKinley Heights Garden | Greening Project | Very Small (under 5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9596803da5cd7b51b161ed40c35a6f1c = L.circleMarker(
+                [38.65116583, -90.29292839],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_9596803da5cd7b51b161ed40c35a6f1c.bindTooltip(
+                `<div>
+                     McPherson Community Garden | Community Garden | Large (50 - 99)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_220c818d9e8ebcf2b551e05b164cf158 = L.circleMarker(
+                [38.52191722, -90.46413512],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_220c818d9e8ebcf2b551e05b164cf158.bindTooltip(
+                `<div>
+                     Meramec Valley Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_091d681774c628508aabca43072f99d8 = L.circleMarker(
+                [38.51625935, -90.3153186],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_091d681774c628508aabca43072f99d8.bindTooltip(
+                `<div>
+                     MOSAIC Outdoor Classroom and Garden | School/Youth Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b017bfc8cbef93a02306c9aebd60606 = L.circleMarker(
+                [38.67898856, -90.32081971],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_0b017bfc8cbef93a02306c9aebd60606.bindTooltip(
+                `<div>
+                     Mt. Beulah Terrace Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_93c3057e558071ad9ee255ac449f1870 = L.circleMarker(
+                [38.68389338, -90.44289942],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_93c3057e558071ad9ee255ac449f1870.bindTooltip(
+                `<div>
+                     Mt. Zion Community Garden | Community Garden, Community Orchard | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d042044e3d233c624d3e4f82802f36c = L.circleMarker(
+                [38.78808154, -90.30257924],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5d042044e3d233c624d3e4f82802f36c.bindTooltip(
+                `<div>
+                     North County Episcopal Community Garden (St. Barnabas) | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02147314bf3f3eae7aed7940ec0f2269 = L.circleMarker(
+                [38.59461596, -90.38650354],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_02147314bf3f3eae7aed7940ec0f2269.bindTooltip(
+                `<div>
+                     North Glendale Giving Garden | School/Youth Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_459777fd83d803ee6d39c9163b7abcc6 = L.circleMarker(
+                [38.6684516, -90.38973795],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_459777fd83d803ee6d39c9163b7abcc6.bindTooltip(
+                `<div>
+                     Old Bonhomme Elementary Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8bbfdbe7cc429305dd3479cc555b19d0 = L.circleMarker(
+                [38.59574619, -90.36223565],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_8bbfdbe7cc429305dd3479cc555b19d0.bindTooltip(
+                `<div>
+                     Old Community Baptist Community Garden | nan | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5eb6753ed136c5611bfb5a92988c112 = L.circleMarker(
+                [38.66525231, -90.3094394],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b5eb6753ed136c5611bfb5a92988c112.bindTooltip(
+                `<div>
+                     Pershing Community Garden and STEAM Lab | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cfba2cd6f48c4152b9f86611d10095d = L.circleMarker(
+                [38.78240332, -90.37883391],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_8cfba2cd6f48c4152b9f86611d10095d.bindTooltip(
+                `<div>
+                     Prairie Commons Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_33e7a4ebf5d44b38d25af37b4e5961ed = L.circleMarker(
+                [38.60063172, -90.27843086],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_33e7a4ebf5d44b38d25af37b4e5961ed.bindTooltip(
+                `<div>
+                     Premier Charter School Garden | None | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_35b0143209259d3e28bf5d1bca090e77 = L.circleMarker(
+                [38.59236991, -90.23375223],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_35b0143209259d3e28bf5d1bca090e77.bindTooltip(
+                `<div>
+                     Pride of Potomac (Neighborhood Pride Garden) | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b9d6e912e429745e50ce33f16f2b3ff = L.circleMarker(
+                [38.56035759, -90.3591148],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_3b9d6e912e429745e50ce33f16f2b3ff.bindTooltip(
+                `<div>
+                     Providence Orchard | Community Orchard, School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26d0b43fbc1f5e1fb9e7d70d7528b9f8 = L.circleMarker(
+                [38.6065462, -90.27155248],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_26d0b43fbc1f5e1fb9e7d70d7528b9f8.bindTooltip(
+                `<div>
+                     Renate's Childcare Academy | School/Youth Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12e7799bacc2037ca0c6727e86cb6fab = L.circleMarker(
+                [38.70373112, -90.36028132],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_12e7799bacc2037ca0c6727e86cb6fab.bindTooltip(
+                `<div>
+                     Garden Green at the Ritenour Co-Care Food Pantry | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9a9711d43f780bbf4d701b0e071b6ae = L.circleMarker(
+                [38.50888212, -90.49294057],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_f9a9711d43f780bbf4d701b0e071b6ae.bindTooltip(
+                `<div>
+                     Rockwood South Middle School's Service Learning Garden | School/Youth Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c9ac9beb333fba57c754ce49f85564fe = L.circleMarker(
+                [38.57389536, -90.31949961],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c9ac9beb333fba57c754ce49f85564fe.bindTooltip(
+                `<div>
+                     Rogers Middle School Garden | School/Youth Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e333980fff4e9e4dd1fc65682c4a3a13 = L.circleMarker(
+                [38.60936303, -90.23726733],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e333980fff4e9e4dd1fc65682c4a3a13.bindTooltip(
+                `<div>
+                     Shenandoah Elementary Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_adb23770717dad6e2c077f87491d8359 = L.circleMarker(
+                [38.60284035, -90.21084458],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_adb23770717dad6e2c077f87491d8359.bindTooltip(
+                `<div>
+                     Soulard School Community Garden | Community Orchard | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0b20bf0faa4c78cade95a10096d15b8 = L.circleMarker(
+                [38.5855186, -90.28454905],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a0b20bf0faa4c78cade95a10096d15b8.bindTooltip(
+                `<div>
+                     Southampton Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03a4207aac61d6f9f3709b8540032ced = L.circleMarker(
+                [38.57973753, -90.24002128],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_03a4207aac61d6f9f3709b8540032ced.bindTooltip(
+                `<div>
+                     South City Academy (Confluence) Garden | School/Youth Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_61c25255398e7c4047ebadbff69dd7b4 = L.circleMarker(
+                [38.60747227, -90.26973262],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_61c25255398e7c4047ebadbff69dd7b4.bindTooltip(
+                `<div>
+                     South City Community School Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_74cc7efe4cddf7627c0a7e0685ec58b1 = L.circleMarker(
+                [38.61939697, -90.22819581],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_74cc7efe4cddf7627c0a7e0685ec58b1.bindTooltip(
+                `<div>
+                     Southside Wellness Center Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48600bd4b2a19cf85e225d19ca47e916 = L.circleMarker(
+                [38.62808121, -90.48233922],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_48600bd4b2a19cf85e225d19ca47e916.bindTooltip(
+                `<div>
+                     Squirrely Garden | School/Youth Garden | Large (50 - 99)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f742a4f4b1e6623e110b08671cbc9677 = L.circleMarker(
+                [38.47931388, -90.30437638],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_f742a4f4b1e6623e110b08671cbc9677.bindTooltip(
+                `<div>
+                     St. Francis of Assisi School Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_342273b33b8fc99af7974269f99142c7 = L.circleMarker(
+                [38.8037856, -89.92064835],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_342273b33b8fc99af7974269f99142c7.bindTooltip(
+                `<div>
+                     St. John's Mission Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c503351026672cb23f8c985e0f5db03b = L.circleMarker(
+                [38.62189123, -90.23085148],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c503351026672cb23f8c985e0f5db03b.bindTooltip(
+                `<div>
+                     St. Louis University Teaching Garden and Orchard | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_520da211a2b99ad16798225da8df1ee4 = L.circleMarker(
+                [38.75769014, -90.21410424],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_520da211a2b99ad16798225da8df1ee4.bindTooltip(
+                `<div>
+                     St. Mark's at Riverview Gardens High School | School/Youth Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b1f27dddfe7b788a5d390d586649709 = L.circleMarker(
+                [38.59397576, -90.32835883],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_3b1f27dddfe7b788a5d390d586649709.bindTooltip(
+                `<div>
+                     St. Michaels School Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_85ff3265b9818866de6e56c5c8e538fb = L.circleMarker(
+                [38.65838853, -90.30757133],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_85ff3265b9818866de6e56c5c8e538fb.bindTooltip(
+                `<div>
+                     Syracuse Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eca8c74b737fb121657bfb01c7716898 = L.circleMarker(
+                [38.64205293, -90.44728658],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_eca8c74b737fb121657bfb01c7716898.bindTooltip(
+                `<div>
+                     Temple Emanuel Garden (Corner of the Field) | Community Garden, Community Orchard | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ada7f6d533688807bbc1f37630e50e1e = L.circleMarker(
+                [38.79662668, -90.31677319],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ada7f6d533688807bbc1f37630e50e1e.bindTooltip(
+                `<div>
+                     The Garden Project at Atonement Lutheran | Community Orchard, School/Youth Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3004bf88696d5930a246b85585623d2c = L.circleMarker(
+                [38.66423674, -90.32847661],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_3004bf88696d5930a246b85585623d2c.bindTooltip(
+                `<div>
+                     The Living Lion Garden | School/Youth Garden | Large (50 - 99)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c96b6822761c4844b90111de169f8c32 = L.circleMarker(
+                [38.65986875, -90.2407974],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c96b6822761c4844b90111de169f8c32.bindTooltip(
+                `<div>
+                     The Nita Walker Ville Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c50c4f2f76aedf511369ee0607f8831e = L.circleMarker(
+                [38.6622622, -90.2390288],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c50c4f2f76aedf511369ee0607f8831e.bindTooltip(
+                `<div>
+                     The Ville Family Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf04005170c8db7f554ce10a8d7f6a2f = L.circleMarker(
+                [38.60570688, -90.35601074],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_cf04005170c8db7f554ce10a8d7f6a2f.bindTooltip(
+                `<div>
+                     The Waldorf School of St. Louis Garden | School/Youth Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d4a7240d564ab84c0ff93fb71c2b017 = L.circleMarker(
+                [38.59624307, -90.24229721],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2d4a7240d564ab84c0ff93fb71c2b017.bindTooltip(
+                `<div>
+                     The Wedge Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c4506eb336a0d7aa0b63a0cf708b60a = L.circleMarker(
+                [38.60742119, -90.23548164],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5c4506eb336a0d7aa0b63a0cf708b60a.bindTooltip(
+                `<div>
+                     Tower Grove East Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_963e0c804e8145f44ce2b1a600631774 = L.circleMarker(
+                [38.57701909, -90.38557876],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_963e0c804e8145f44ce2b1a600631774.bindTooltip(
+                `<div>
+                     Ursuline Academy School Garden | School/Youth Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eed8ec27abc055b17ae15e4074328d5b = L.circleMarker(
+                [38.57097315, -90.24465421],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_eed8ec27abc055b17ae15e4074328d5b.bindTooltip(
+                `<div>
+                     VAL Community Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1be0247bcd8cb1015bdce136f8cdd31a = L.circleMarker(
+                [38.57079792, -90.24479694],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_1be0247bcd8cb1015bdce136f8cdd31a.bindTooltip(
+                `<div>
+                     VAL Food Pantry Garden | nan | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_14e9e6807d9ae9cd28cf7d0d38e0d33e = L.circleMarker(
+                [38.75118426, -90.32969597],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_14e9e6807d9ae9cd28cf7d0d38e0d33e.bindTooltip(
+                `<div>
+                     Victory Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_000877c94e10204971f5ec10ab11b06b = L.circleMarker(
+                [38.7100981, -90.29948293],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_000877c94e10204971f5ec10ab11b06b.bindTooltip(
+                `<div>
+                     Wayside Garden | Community Garden | Medium (20 - 49)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe79e708bb8718c29552f08c12304320 = L.circleMarker(
+                [38.57459818, -90.64518626],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_fe79e708bb8718c29552f08c12304320.bindTooltip(
+                `<div>
+                     Wild West Community Garden | Community Garden | Very Large (100+)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3f23ac629d2bb3d75a2494c8928115f = L.circleMarker(
+                [38.81819783, -90.36099347],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d3f23ac629d2bb3d75a2494c8928115f.bindTooltip(
+                `<div>
+                     Woodside Community Garden | Community Garden | Small (5 - 19)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a6f0f8725a19fc5e6a3861301996cb27 = L.circleMarker(
+                [38.64444196, -90.2533853],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a6f0f8725a19fc5e6a3861301996cb27.bindTooltip(
+                `<div>
+                     4400 Pershing Block Association Garden | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cde909eaca7cec67c108ac77e8b08eb4 = L.circleMarker(
+                [38.65588491, -90.27012483],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_cde909eaca7cec67c108ac77e8b08eb4.bindTooltip(
+                `<div>
+                     Academy-Sherman Park Community Garden | Community Garden, Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d912b12bb649b94049b3d02659cc926 = L.circleMarker(
+                [38.56010997, -90.32194935],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_9d912b12bb649b94049b3d02659cc926.bindTooltip(
+                `<div>
+                     Affton High School Garden Club | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d58bfaac7b4f63ac35825c0ac58faa1 = L.circleMarker(
+                [38.65226883, -90.19417019],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7d58bfaac7b4f63ac35825c0ac58faa1.bindTooltip(
+                `<div>
+                     Ames Butterfly Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1f9345ac3942b9825cb54bf28ceb3356 = L.circleMarker(
+                [38.51630086, -90.36723171],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_1f9345ac3942b9825cb54bf28ceb3356.bindTooltip(
+                `<div>
+                     Angel's Arms | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e3c52d2108de8bddfdf52240b108218 = L.circleMarker(
+                [38.78358113, -90.37957021],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_9e3c52d2108de8bddfdf52240b108218.bindTooltip(
+                `<div>
+                     Armstrong Elementary School Garden | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_21f34d900b561a50da98d39ae30f83fb = L.circleMarker(
+                [38.72009925, -90.24175557],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_21f34d900b561a50da98d39ae30f83fb.bindTooltip(
+                `<div>
+                     Back to EDEN Community Garden @ North Park UMC | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_30a0b9ffcfc201ccab12f00101a38c6d = L.circleMarker(
+                [38.6642428, -90.27816785],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_30a0b9ffcfc201ccab12f00101a38c6d.bindTooltip(
+                `<div>
+                     Bayer Family YMCA Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8139401eba4fd862988dc24ca57c5c0a = L.circleMarker(
+                [38.64503056, -90.23530323],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_8139401eba4fd862988dc24ca57c5c0a.bindTooltip(
+                `<div>
+                     Bell Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ac607e89ee0348c8be6535b99eb512d = L.circleMarker(
+                [38.59886643, -90.22436236],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7ac607e89ee0348c8be6535b99eb512d.bindTooltip(
+                `<div>
+                     Benton Park West Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6751c1f4e9b0e07f74a5fe04b0e9c32d = L.circleMarker(
+                [38.67245939, -90.28713503],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_6751c1f4e9b0e07f74a5fe04b0e9c32d.bindTooltip(
+                `<div>
+                     Block Unit 429 Neighbors and Friends | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7976fb952497a71ac428df3e19f8eb7b = L.circleMarker(
+                [38.63817524, -90.2520873],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7976fb952497a71ac428df3e19f8eb7b.bindTooltip(
+                `<div>
+                     Boyle-Laclede Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_130bd2686c1eec848f59144e05d9a5e4 = L.circleMarker(
+                [38.71227686, -90.38630906],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_130bd2686c1eec848f59144e05d9a5e4.bindTooltip(
+                `<div>
+                     Buder Elementary Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80ccc36f568a2f5600308d729d468bda = L.circleMarker(
+                [38.64661868, -90.30831273],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_80ccc36f568a2f5600308d729d468bda.bindTooltip(
+                `<div>
+                     Burning Kumquat | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c00379ca410e00ee1a5e8d48bdb0c9f3 = L.circleMarker(
+                [38.60133923, -90.22955174],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c00379ca410e00ee1a5e8d48bdb0c9f3.bindTooltip(
+                `<div>
+                     Cabrini Greens | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_956f1c470a269c8fafee98c840d55899 = L.circleMarker(
+                [38.67531418, -90.27479986],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_956f1c470a269c8fafee98c840d55899.bindTooltip(
+                `<div>
+                     CAGE Community Garden | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4e8c2a25a2f40f2dd588ece6d922d0a = L.circleMarker(
+                [38.5453889, -90.2679294],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b4e8c2a25a2f40f2dd588ece6d922d0a.bindTooltip(
+                `<div>
+                     Carondelet Food Patch | Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3507c7fb84b9692719bae5110c13b01b = L.circleMarker(
+                [38.64822323, -90.26518371],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_3507c7fb84b9692719bae5110c13b01b.bindTooltip(
+                `<div>
+                     Central Reform Congregation | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_81bf8ac41ad4c3f17a121c944ff6b000 = L.circleMarker(
+                [38.62957346, -90.1512458],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_81bf8ac41ad4c3f17a121c944ff6b000.bindTooltip(
+                `<div>
+                     Christian Activity Center (CAC) Garden | Community Orchard, School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_42e99d5967fb92ff2de1f37c5b678529 = L.circleMarker(
+                [38.6199659, -90.25563207],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_42e99d5967fb92ff2de1f37c5b678529.bindTooltip(
+                `<div>
+                     City Garden Montessori Early Childhood Education Center | Community Orchard, School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1224a02733fe114af5d4f63c11b6612 = L.circleMarker(
+                [38.6212301, -90.25303729],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a1224a02733fe114af5d4f63c11b6612.bindTooltip(
+                `<div>
+                     City Garden Montessori Elementary and Adolescent Education Center | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a39e7488fe2dea93db63831b9a4074a = L.circleMarker(
+                [38.65861201, -90.2351671],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_9a39e7488fe2dea93db63831b9a4074a.bindTooltip(
+                `<div>
+                     Claver House Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aab089240a41d0c17ebadf6882c7a2de = L.circleMarker(
+                [38.67146556, -90.2222606],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_aab089240a41d0c17ebadf6882c7a2de.bindTooltip(
+                `<div>
+                     Clay-Green Lea Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_376221b38ff1812e63cd5fd506c01fee = L.circleMarker(
+                [38.76807096, -90.22099875],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_376221b38ff1812e63cd5fd506c01fee.bindTooltip(
+                `<div>
+                     COLA Victory Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88705e221f020ff47198cee5a79b0f54 = L.circleMarker(
+                [38.6589946, -90.35382197],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_88705e221f020ff47198cee5a79b0f54.bindTooltip(
+                `<div>
+                     Crown Center Garden Society | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7aba9f587e93eaf7ce80cbf5de62a224 = L.circleMarker(
+                [38.65883759, -90.27372723],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7aba9f587e93eaf7ce80cbf5de62a224.bindTooltip(
+                `<div>
+                     Cultivating Connections 2 Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0cea62e8e7f776c46c7caa9e46a11d20 = L.circleMarker(
+                [38.66448611, -90.29181379],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_0cea62e8e7f776c46c7caa9e46a11d20.bindTooltip(
+                `<div>
+                     Cultivating Connections Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4c0f94e0584d0904370537b073690ab = L.circleMarker(
+                [38.63099369, -90.30174891],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d4c0f94e0584d0904370537b073690ab.bindTooltip(
+                `<div>
+                     Dewey International Studies School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0255685e302afced0ae4e2efdccfef6b = L.circleMarker(
+                [38.61045095, -90.25055171],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_0255685e302afced0ae4e2efdccfef6b.bindTooltip(
+                `<div>
+                     Dorothy Park | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23a711f8ce125d5241ff376d0355eceb = L.circleMarker(
+                [38.61483403, -90.24674371],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_23a711f8ce125d5241ff376d0355eceb.bindTooltip(
+                `<div>
+                     Dragon's Grove Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d41478fd5d1319bce0f618d462f63519 = L.circleMarker(
+                [38.58106167, -90.4036501],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d41478fd5d1319bce0f618d462f63519.bindTooltip(
+                `<div>
+                     Eliot Chapel Nursery School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50cc2f757c1e980ab8a61fdbfda12ba0 = L.circleMarker(
+                [38.50467489, -90.63755989],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_50cc2f757c1e980ab8a61fdbfda12ba0.bindTooltip(
+                `<div>
+                     Eureka Sensory Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_26e7d40dfa0c4e0e2825d93c697cd1bf = L.circleMarker(
+                [38.57612304, -90.26083504],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_26e7d40dfa0c4e0e2825d93c697cd1bf.bindTooltip(
+                `<div>
+                     Feed the People Garden Project | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8577c61695e7d71b1404a3be045761c2 = L.circleMarker(
+                [38.65372303, -90.32145645],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_8577c61695e7d71b1404a3be045761c2.bindTooltip(
+                `<div>
+                     Flynn Park School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_000a47ececaed8c9c39a0eda18c0b9df = L.circleMarker(
+                [38.6529195, -90.26020626],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_000a47ececaed8c9c39a0eda18c0b9df.bindTooltip(
+                `<div>
+                     Fountain Park Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_631bca55f9c4cf95f86d734a1b2273bc = L.circleMarker(
+                [38.607904, -90.22549034],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b7e4c7", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_631bca55f9c4cf95f86d734a1b2273bc.bindTooltip(
+                `<div>
+                     Fox Park | Greening Project | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_efd88cf849457a8c02e1cc31c2061499 = L.circleMarker(
+                [38.67213149, -90.28332679],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_efd88cf849457a8c02e1cc31c2061499.bindTooltip(
+                `<div>
+                     Friends of Hamilton Village | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1efc5dae0f9d40e5c2b31a31d328aac = L.circleMarker(
+                [38.62856365, -90.1997295],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d1efc5dae0f9d40e5c2b31a31d328aac.bindTooltip(
+                `<div>
+                     Friends of Soldiers Memorial | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5e4a361d1b689f75197c5398b25aa773 = L.circleMarker(
+                [38.58884911, -90.23462205],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5e4a361d1b689f75197c5398b25aa773.bindTooltip(
+                `<div>
+                     Froebel Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12d9c7b0a5ac4a0c0eb1de26688d8471 = L.circleMarker(
+                [38.5889972, -90.24160793],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_12d9c7b0a5ac4a0c0eb1de26688d8471.bindTooltip(
+                `<div>
+                     Funky Fresh | Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80a60878180a1cc0d07294d9ca5838e9 = L.circleMarker(
+                [38.67221803, -90.20713917],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_80a60878180a1cc0d07294d9ca5838e9.bindTooltip(
+                `<div>
+                     Garden of Courage | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1e864d184b563fd58d78a315025bafd = L.circleMarker(
+                [38.61996529, -90.23642424],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e1e864d184b563fd58d78a315025bafd.bindTooltip(
+                `<div>
+                     Garden of New Beginnings (NCNAA) | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2cff7b43bc1f6b63ba3ce2d2dfaa10f9 = L.circleMarker(
+                [38.64079287, -90.21273677],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2cff7b43bc1f6b63ba3ce2d2dfaa10f9.bindTooltip(
+                `<div>
+                     George Washington Carver Garden (Gateway MST Complex) | Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_becf33d839640a4db9c48a2f71228baa = L.circleMarker(
+                [38.61571728, -90.14859142],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_becf33d839640a4db9c48a2f71228baa.bindTooltip(
+                `<div>
+                     Good Shepherd of Faith | Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a3a4332316edb50054148e994a38ce6 = L.circleMarker(
+                [38.63900166, -90.2415739],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7a3a4332316edb50054148e994a38ce6.bindTooltip(
+                `<div>
+                     Govinda's Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2601f50caa4e98855be033a8a426f550 = L.circleMarker(
+                [38.54566659, -90.35183852],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2601f50caa4e98855be033a8a426f550.bindTooltip(
+                `<div>
+                     Grant's View Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ce15a89535345429f7c6b3b875bc594 = L.circleMarker(
+                [38.78160161, -90.19434306],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2ce15a89535345429f7c6b3b875bc594.bindTooltip(
+                `<div>
+                     GROW Spanish Lake Community Garden | Community Garden, Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f1594de2a7cdeb115e4afa5c4e42fe7c = L.circleMarker(
+                [38.57834809, -90.29781187],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_f1594de2a7cdeb115e4afa5c4e42fe7c.bindTooltip(
+                `<div>
+                     G.W. Carver Exploratory Garden - Busch | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91122b5ed66826350cabd396ed68e92e = L.circleMarker(
+                [38.52436366, -90.28052351],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_91122b5ed66826350cabd396ed68e92e.bindTooltip(
+                `<div>
+                     Hancock Place High School | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3f0efe70cf4b26b54c17b6ddb8e444a8 = L.circleMarker(
+                [38.60114262, -90.23735627],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b7e4c7", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_3f0efe70cf4b26b54c17b6ddb8e444a8.bindTooltip(
+                `<div>
+                     Hartford Place - A Fragrant Walking Park | Greening Project | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02b34cb5f5cf6474d6990248a3342aa8 = L.circleMarker(
+                [38.65183528, -90.24386463],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_02b34cb5f5cf6474d6990248a3342aa8.bindTooltip(
+                `<div>
+                     Healing and Meditation Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_694f434dce0d39d6a883755a4ae5dd01 = L.circleMarker(
+                [38.64426266, -90.22000592],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_694f434dce0d39d6a883755a4ae5dd01.bindTooltip(
+                `<div>
+                     Historic Miss Tillie's Corner Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_63fded9ea3a2e4635b03fbbbd7200fda = L.circleMarker(
+                [38.57114705, -90.25939542],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_63fded9ea3a2e4635b03fbbbd7200fda.bindTooltip(
+                `<div>
+                     Holly Hills Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d97debd17a84c2751789b5a119b6c35 = L.circleMarker(
+                [38.70941835, -90.29416361],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_3d97debd17a84c2751789b5a119b6c35.bindTooltip(
+                `<div>
+                     Jefferson Elementary Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fba607c13fb1a269399011b6993b2920 = L.circleMarker(
+                [38.72281244, -90.26037518],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_fba607c13fb1a269399011b6993b2920.bindTooltip(
+                `<div>
+                     Jennings Community Garden--Clifton-McLaran | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e9fa23fd4c4c3cf1324227c04b08a55 = L.circleMarker(
+                [38.71275112, -90.26077635],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_8e9fa23fd4c4c3cf1324227c04b08a55.bindTooltip(
+                `<div>
+                     Jennings Community Garden--Hodiamont | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22237af76721a29d18f6c6576bc9e06b = L.circleMarker(
+                [38.79228171, -90.21440886],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_22237af76721a29d18f6c6576bc9e06b.bindTooltip(
+                `<div>
+                     Katherine Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5747e9f534b3a0323985212be38ba2cc = L.circleMarker(
+                [38.67266646, -90.28398396],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5747e9f534b3a0323985212be38ba2cc.bindTooltip(
+                `<div>
+                     Ladies of Wells Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_56c9507884724361b2aa9b417bee0073 = L.circleMarker(
+                [38.61432365, -90.21645552],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_56c9507884724361b2aa9b417bee0073.bindTooltip(
+                `<div>
+                     Lafayette Park Conservancy/Washington Monument | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7866c22e067d2f5babfbee4b1b4f76d6 = L.circleMarker(
+                [38.6163549, -90.20924617],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7866c22e067d2f5babfbee4b1b4f76d6.bindTooltip(
+                `<div>
+                     Lafayette Square Beautification Committee, Truman Parkway | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab80e956eff63cfdc6a1f1d57fbfb792 = L.circleMarker(
+                [38.61432395, -90.2164586],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ab80e956eff63cfdc6a1f1d57fbfb792.bindTooltip(
+                `<div>
+                     Lafayette Square Park - The Grotto | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_751ed4c055f21831e9f77e049ede3dbb = L.circleMarker(
+                [38.60870606, -90.19982603],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_751ed4c055f21831e9f77e049ede3dbb.bindTooltip(
+                `<div>
+                     Lift for Life Academy Garden | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebc2c1e4f3a5d0e461069dc93e0f5f86 = L.circleMarker(
+                [38.68004899, -90.31390233],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b7e4c7", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ebc2c1e4f3a5d0e461069dc93e0f5f86.bindTooltip(
+                `<div>
+                     Mallard Drive Community Garden | Greening Project | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c960d293d5f8fe658039381cbb2b009a = L.circleMarker(
+                [38.66130297, -90.2904332],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c960d293d5f8fe658039381cbb2b009a.bindTooltip(
+                `<div>
+                     Maple Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a5ded0f881e906891b3c26dd3d4dc18 = L.circleMarker(
+                [38.61848349, -90.31354906],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_6a5ded0f881e906891b3c26dd3d4dc18.bindTooltip(
+                `<div>
+                     Maplewood Food Pantry Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e891c59c49a6d9768ec16328d6ebe484 = L.circleMarker(
+                [38.59946666, -90.25690868],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e891c59c49a6d9768ec16328d6ebe484.bindTooltip(
+                `<div>
+                     Marian Middle School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b96f2fe95b1ef0c835daac58f3022e6c = L.circleMarker(
+                [38.61716919, -90.26209172],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b96f2fe95b1ef0c835daac58f3022e6c.bindTooltip(
+                `<div>
+                     Martin Meadow Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a69de79c8852ad1955ed679148bbfdd = L.circleMarker(
+                [38.5766867, -90.23595586],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5a69de79c8852ad1955ed679148bbfdd.bindTooltip(
+                `<div>
+                     Maryville Garden Apartments | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c4cafb216626a234964b42888d98ee3c = L.circleMarker(
+                [38.61071479, -90.29070262],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c4cafb216626a234964b42888d98ee3c.bindTooltip(
+                `<div>
+                     Mason Elementary Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_28e7214ebff8ae3fc81eb181408d3af3 = L.circleMarker(
+                [38.80561188, -90.34417648],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_28e7214ebff8ae3fc81eb181408d3af3.bindTooltip(
+                `<div>
+                     McCurdy Elementary School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b8aad544c63056e4d73efeff97a7d3c2 = L.circleMarker(
+                [38.60825868, -90.22003847],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b8aad544c63056e4d73efeff97a7d3c2.bindTooltip(
+                `<div>
+                     McKinley Meadows | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5af3abbb1ef964ea6c39aac1d0e6e738 = L.circleMarker(
+                [38.45560114, -90.44201972],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5af3abbb1ef964ea6c39aac1d0e6e738.bindTooltip(
+                `<div>
+                     Meramec Heights Elementary Garden Club | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bcc357c5b7c4d8f459d758d10c44ee33 = L.circleMarker(
+                [38.63988272, -90.22240465],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_bcc357c5b7c4d8f459d758d10c44ee33.bindTooltip(
+                `<div>
+                     Metropolitan Apts. Village Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_826f025561c63bf1e0d42ed023cf7f23 = L.circleMarker(
+                [38.65552053, -90.43895201],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_826f025561c63bf1e0d42ed023cf7f23.bindTooltip(
+                `<div>
+                     Mitzvah Garden of Shaare Emeth | Community Garden, Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9757e1e310e05b22f0b3ff8d0485d56c = L.circleMarker(
+                [38.6563076, -90.24921973],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_9757e1e310e05b22f0b3ff8d0485d56c.bindTooltip(
+                `<div>
+                     MORE Green | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19d28127b08ed02dbed1cc7b1c1d0f2c = L.circleMarker(
+                [38.61653108, -90.25415861],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_19d28127b08ed02dbed1cc7b1c1d0f2c.bindTooltip(
+                `<div>
+                     Mullanphy ILC Elementary School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9ba58cbf421fc8b82e16f350494ffb5 = L.circleMarker(
+                [38.63213676, -90.4417411],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a9ba58cbf421fc8b82e16f350494ffb5.bindTooltip(
+                `<div>
+                     Neuwoehner School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ef57aec3013786cdbcfcfd918d14d71 = L.circleMarker(
+                [38.64633907, -90.20025274],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7ef57aec3013786cdbcfcfd918d14d71.bindTooltip(
+                `<div>
+                     New Roots Urban Farms & CSA | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5b543da3720590dbd6df303ad7bdf4e = L.circleMarker(
+                [38.65080072, -90.24843544],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b7e4c7", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e5b543da3720590dbd6df303ad7bdf4e.bindTooltip(
+                `<div>
+                     Nicholas Sloan Memorial Garden | Greening Project | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3cc44021fa161f708283e5d4d3aee9bc = L.circleMarker(
+                [38.73357965, -90.31784923],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_3cc44021fa161f708283e5d4d3aee9bc.bindTooltip(
+                `<div>
+                     Old Ferguson West Community Garden | Community Garden, Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4215f60c1a0f799109be57cb45aedb5e = L.circleMarker(
+                [38.65124215, -90.19790424],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b7e4c7", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_4215f60c1a0f799109be57cb45aedb5e.bindTooltip(
+                `<div>
+                     Old North St. Louis Community Garden | Greening Project | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91e430b7a4c8ebee73c81b713bb845e9 = L.circleMarker(
+                [38.70790678, -90.37127267],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_91e430b7a4c8ebee73c81b713bb845e9.bindTooltip(
+                `<div>
+                     Overland Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a23308350c61b2d63faf2ca0840f87e8 = L.circleMarker(
+                [38.57691605, -90.52034094],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a23308350c61b2d63faf2ca0840f87e8.bindTooltip(
+                `<div>
+                     Parkway Southwest Middle School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c4f0df734558091df8e3f7c5f4fff174 = L.circleMarker(
+                [38.69325805, -90.2522817],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c4f0df734558091df8e3f7c5f4fff174.bindTooltip(
+                `<div>
+                     Patricia Fredrick Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d8c73ee1c26fa595553d8333e6e03993 = L.circleMarker(
+                [38.63674019, -90.19060671],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d8c73ee1c26fa595553d8333e6e03993.bindTooltip(
+                `<div>
+                     Patrick Henry Downtown School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9c3a23e2593cdc5e6ca9d850fc9ab95 = L.circleMarker(
+                [38.73623992, -90.39630108],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a9c3a23e2593cdc5e6ca9d850fc9ab95.bindTooltip(
+                `<div>
+                     Pattonville School District Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad8dd5487b749f81d6ab0d6d47ebc8de = L.circleMarker(
+                [38.6539293, -90.28437143],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ad8dd5487b749f81d6ab0d6d47ebc8de.bindTooltip(
+                `<div>
+                     People's Nutrition Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_465127131acea92017ad658b17807f1d = L.circleMarker(
+                [38.6285756, -90.14350752],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_465127131acea92017ad658b17807f1d.bindTooltip(
+                `<div>
+                     Preston Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_72eac6dc2bc3e6f6fb183bdd78c4b282 = L.circleMarker(
+                [38.65335815, -90.21695335],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_72eac6dc2bc3e6f6fb183bdd78c4b282.bindTooltip(
+                `<div>
+                     Project Augustine | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6534c90a129ed534506d16597318d907 = L.circleMarker(
+                [38.53469125, -90.30504537],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_6534c90a129ed534506d16597318d907.bindTooltip(
+                `<div>
+                     Redwood Classical Academy Garden | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e7347aa363bf618e2efbfb19272996c3 = L.circleMarker(
+                [38.61403063, -90.20138037],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e7347aa363bf618e2efbfb19272996c3.bindTooltip(
+                `<div>
+                     Religious Society of Friends | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7eb2ada83545c251c0d801b4a88f41c = L.circleMarker(
+                [38.67263922, -90.24072132],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_b7eb2ada83545c251c0d801b4a88f41c.bindTooltip(
+                `<div>
+                     San Francisco Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8db416747ec8dfba7ebf72ad726d1c70 = L.circleMarker(
+                [38.61154266, -90.25152729],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_8db416747ec8dfba7ebf72ad726d1c70.bindTooltip(
+                `<div>
+                     Shaw Dog Park | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce26f38c4b7da0dc22eeb12fffcc61f3 = L.circleMarker(
+                [38.60435335, -90.20644973],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ce26f38c4b7da0dc22eeb12fffcc61f3.bindTooltip(
+                `<div>
+                     Soulard Garden Cooperative (Soulard Garden) | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e63838644967e42deba5c02b03ff750e = L.circleMarker(
+                [38.60949242, -90.20889443],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e63838644967e42deba5c02b03ff750e.bindTooltip(
+                `<div>
+                     Soulard Restoration Garden | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_225b750308c799ef4d0819e4dc233d03 = L.circleMarker(
+                [38.60539378, -90.28140489],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_225b750308c799ef4d0819e4dc233d03.bindTooltip(
+                `<div>
+                     South City Family YMCA Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9970f04e6f6720ba2297b9e73c3b8859 = L.circleMarker(
+                [38.78026816, -90.19457492],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_9970f04e6f6720ba2297b9e73c3b8859.bindTooltip(
+                `<div>
+                     Southeast Middle School Club (Herbert Hoover Hazelwood Southeast) | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d041b39d4a9fcf3250bf20209d3360f9 = L.circleMarker(
+                [38.66018035, -90.2027565],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_d041b39d4a9fcf3250bf20209d3360f9.bindTooltip(
+                `<div>
+                     Sowing Seeds Community Garden (Be Well Cafe) | Community Garden, Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c82bd75f6f7adaff414d4982ca2a833 = L.circleMarker(
+                [38.70526257, -90.30021355],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_9c82bd75f6f7adaff414d4982ca2a833.bindTooltip(
+                `<div>
+                     St. Ann Catholic School Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d9b363db7a62e99b39e17f9f73c0b76 = L.circleMarker(
+                [38.52796491, -90.38005864],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5d9b363db7a62e99b39e17f9f73c0b76.bindTooltip(
+                `<div>
+                     St Catherine Laboure Victory Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da0dc205ad06c0d1a0184b9efe88430b = L.circleMarker(
+                [38.62762701, -90.26461081],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_da0dc205ad06c0d1a0184b9efe88430b.bindTooltip(
+                `<div>
+                     St. Louis Science Center Youth Exploring Science Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ba15e4b19fe76016934d0298ea3a942 = L.circleMarker(
+                [38.62431172, -90.25678722],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_1ba15e4b19fe76016934d0298ea3a942.bindTooltip(
+                `<div>
+                     Sun Patch Garden (Adams) | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7663c3486d73d66e5f946b4307d30f23 = L.circleMarker(
+                [38.66860909, -90.20734371],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_7663c3486d73d66e5f946b4307d30f23.bindTooltip(
+                `<div>
+                     Tara's Herbs | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b7c7d3ef3a331ad00863f3fd5008c40 = L.circleMarker(
+                [38.7691129, -90.26933131],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_2b7c7d3ef3a331ad00863f3fd5008c40.bindTooltip(
+                `<div>
+                     The Community Gardens of Hope Hill | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bba1f2b186695c830bd3ec697505620d = L.circleMarker(
+                [38.63180608, -90.25450672],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_bba1f2b186695c830bd3ec697505620d.bindTooltip(
+                `<div>
+                     The Incredible Garden - Stix ECC | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5bab8c0e2ac58a8a8a75573c5a526d3a = L.circleMarker(
+                [38.71615838, -90.35969208],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_5bab8c0e2ac58a8a8a75573c5a526d3a.bindTooltip(
+                `<div>
+                     The Marvin Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ed1b9e66e308a512109c9397fed39572 = L.circleMarker(
+                [38.65676291, -90.21993217],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ed1b9e66e308a512109c9397fed39572.bindTooltip(
+                `<div>
+                     The Nancy Lammers Community Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_623f91f98b873a65cb2922dce5e627b4 = L.circleMarker(
+                [38.60265648, -90.2364666],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e76f51", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_623f91f98b873a65cb2922dce5e627b4.bindTooltip(
+                `<div>
+                     The Orchard on Virginia | Community Orchard | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce9a3469b7d8cb580bfef404d6ac5c76 = L.circleMarker(
+                [38.60170811, -90.29015012],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b7e4c7", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ce9a3469b7d8cb580bfef404d6ac5c76.bindTooltip(
+                `<div>
+                     Tilles Park Community Garden | Greening Project | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_722534db72bea04d4da32736eaf61913 = L.circleMarker(
+                [38.63687915, -90.10053599],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_722534db72bea04d4da32736eaf61913.bindTooltip(
+                `<div>
+                     Tiny Children's Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2cb059fb85e8b823848c62bf16dcbeb = L.circleMarker(
+                [38.78586499, -90.21670846],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_e2cb059fb85e8b823848c62bf16dcbeb.bindTooltip(
+                `<div>
+                     Twillman House Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6df4de10d47cbc2b5467d4b83ad22c0d = L.circleMarker(
+                [38.67120378, -90.31346323],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_6df4de10d47cbc2b5467d4b83ad22c0d.bindTooltip(
+                `<div>
+                     U Farm Melrose | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e68fc90ce2e8579e5b10b9f50a7c535 = L.circleMarker(
+                [38.70215858, -90.30472524],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_0e68fc90ce2e8579e5b10b9f50a7c535.bindTooltip(
+                `<div>
+                     UMSL Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23b8d3fb1bc3cf6675762cd9d48a02be = L.circleMarker(
+                [38.66190616, -90.30628852],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_23b8d3fb1bc3cf6675762cd9d48a02be.bindTooltip(
+                `<div>
+                     University City Children's Center Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fbf1d663dc868167ee8ca95ce6156dbd = L.circleMarker(
+                [38.59078521, -90.06278839],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_fbf1d663dc868167ee8ca95ce6156dbd.bindTooltip(
+                `<div>
+                     Urban League Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a566d9f55f14f257e1b9d2103e0d0440 = L.circleMarker(
+                [38.60657401, -90.35422397],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_a566d9f55f14f257e1b9d2103e0d0440.bindTooltip(
+                `<div>
+                     Webster-Rock Hill Ministries | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ccad34186bc7344ee0d474e83531d8c1 = L.circleMarker(
+                [38.6221621, -90.30399696],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#aaaaaa", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_ccad34186bc7344ee0d474e83531d8c1.bindTooltip(
+                `<div>
+                     Wilkinson ECC Garden | nan | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de5f428c387d473d1101e0039786c656 = L.circleMarker(
+                [38.65605446, -90.28214158],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_de5f428c387d473d1101e0039786c656.bindTooltip(
+                `<div>
+                     William L. Clay Community Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c7e9bb4fcb8ee38eeaa3428550771719 = L.circleMarker(
+                [38.67437449, -90.22859247],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#457b9d", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_c7e9bb4fcb8ee38eeaa3428550771719.bindTooltip(
+                `<div>
+                     Yeatman Liddell Community Garden | School/Youth Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df06bee03093739d44794492e46dd631 = L.circleMarker(
+                [38.57276649, -90.17810133],
+                {"bubblingMouseEvents": true, "color": "white", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2d6a4f", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 0.5}
+            ).addTo(map_0cfc710b7b264463a4b6de93fe33106a);
+        
+    
+            circle_marker_df06bee03093739d44794492e46dd631.bindTooltip(
+                `<div>
+                     Yo' Garden | Community Garden | No size data
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
